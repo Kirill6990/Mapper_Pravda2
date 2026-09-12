@@ -1,0 +1,13 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // "Мапперская Правда" — публичный информационный портал мира РП.
+    // Новости и реестр стран доступны для чтения и редактирования всеми участниками на любых устройствах без принудительной авторизации.
+    match /news/{newsId} {
+      allow read, write: if true;
+    }
+    match /countries/{countryId} {
+      allow read, write: if true;
+    }
+  }
+}

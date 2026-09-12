@@ -1,0 +1,6 @@
+{
+  "name": "Мапперская Правда",
+  "description": "Независимый новостной портал РП-проекта «Новый маппер ворлд, кто не верит? Я не верю!» — события стран, конфликты, дипломатия и решения администрации.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

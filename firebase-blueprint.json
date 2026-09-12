@@ -1,0 +1,57 @@
+{
+  "entities": {
+    "NewsArticle": {
+      "title": "NewsArticle",
+      "description": "Новостная статья в Мапперской Правде",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "category": { "type": "string" },
+        "date": { "type": "string" },
+        "author": { "type": "string" },
+        "content": { "type": "string" },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "isEmergency": { "type": "boolean" },
+        "country": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "imageCaption": { "type": "string" },
+        "isPinned": { "type": "boolean" },
+        "viewsCount": { "type": "number" },
+        "poll": { "type": "object" },
+        "updates": { "type": "array", "items": { "type": "object" } },
+        "createdAt": { "type": "number" },
+        "updatedAt": { "type": "number" }
+      },
+      "required": ["id", "title", "content", "category"]
+    },
+    "RPCountry": {
+      "title": "RPCountry",
+      "description": "Страна ролевого мира РП",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "leader": { "type": "string" },
+        "government": { "type": "string" },
+        "ideology": { "type": "string" },
+        "status": { "type": "string" },
+        "description": { "type": "string" },
+        "flagEmoji": { "type": "string" },
+        "updatedAt": { "type": "number" }
+      },
+      "required": ["id", "name"]
+    }
+  },
+  "firestore": {
+    "/news/{newsId}": {
+      "schema": "NewsArticle",
+      "description": "Коллекция новостей, доступная для чтения и публикации всеми игроками и устройствами"
+    },
+    "/countries/{countryId}": {
+      "schema": "RPCountry",
+      "description": "Реестр стран мира РП"
+    }
+  }
+}

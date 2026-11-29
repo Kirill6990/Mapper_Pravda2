@@ -23,7 +23,6 @@ import {
   toggleArticlePin,
   saveCountryToServer,
   deleteCountryFromServer,
-  resetServerData,
   syncAllToServer
 } from './api';
 
@@ -56,12 +55,9 @@ export default function App() {
   });
 
   // Sync & live status states
-  const [isSyncing, setIsSyncing] = useState(false);
-  const [autoRefresh, setAutoRefresh] = useState(true);
-  const [isOnline, setIsOnline] = useState(true);
+  const [isOnline, setIsOnline] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const toastTimeoutRef = useRef<number | null>(null);
-  const prevNewsCountRef = useRef<number>(news.length);
 
   const showToast = useCallback((msg: string) => {
     if (toastTimeoutRef.current) {
@@ -88,8 +84,6 @@ export default function App() {
 
   // Real-time Cloud Firestore synchronization across all devices & users
   useEffect(() => {
-    setIsSyncing(true);
-
     const unsubscribeNews = subscribeToNews((updatedNews) => {
       setNews((prev) => {
         if (prev.length > 0 && updatedNews.length > prev.length) {
@@ -98,10 +92,9 @@ export default function App() {
         return updatedNews;
       });
       setIsOnline(true);
-      setIsSyncing(false);
     }, (err) => {
       console.warn('News realtime sync warning:', err);
-      setIsSyncing(false);
+      setIsOnline(false);
     });
 
     const unsubscribeCountries = subscribeToCountries((updatedCountries) => {
@@ -116,15 +109,6 @@ export default function App() {
       unsubscribeCountries();
     };
   }, [showToast]);
-
-  // Manual Refresh Handler
-  const handleManualRefresh = () => {
-    setIsSyncing(true);
-    showToast('🔄 Данные синхронизируются в реальном времени через Cloud Firestore');
-    setTimeout(() => {
-      setIsSyncing(false);
-    }, 600);
-  };
 
   // Filtering states
   const [searchQuery, setSearchQuery] = useState('');
@@ -350,25 +334,6 @@ export default function App() {
     showToast('🗑️ Страна удалена из реестра');
   };
 
-  // Reset to original dataset
-  const handleResetToDefaults = async () => {
-    if (confirm('Сбросить все новости и страны к первоначальным официальным выпускам?')) {
-      const res = await resetServerData();
-      if (res) {
-        setNews(res.news);
-        setCountries(res.countries);
-      } else {
-        setNews(INITIAL_NEWS);
-        setCountries(INITIAL_COUNTRIES);
-      }
-      try {
-        localStorage.removeItem(STORAGE_KEY_NEWS);
-        localStorage.removeItem(STORAGE_KEY_COUNTRIES);
-      } catch {}
-      showToast('🔄 База данных сброшена к исходному выпуску');
-    }
-  };
-
   // Import Data
   const handleImportData = async (data: { news: NewsArticle[]; countries: RPCountry[] }) => {
     if (data.news && data.news.length > 0) setNews(data.news);
@@ -443,17 +408,8 @@ export default function App() {
         }}
         onOpenCountriesModal={() => setIsCountriesModalOpen(true)}
         onOpenExportModal={() => setIsExportModalOpen(true)}
-        onResetToDefaults={handleResetToDefaults}
         totalNewsCount={news.length}
         crisisCount={crisisCount}
-        isSyncing={isSyncing}
-        onManualRefresh={handleManualRefresh}
-        autoRefresh={autoRefresh}
-        onToggleAutoRefresh={() => {
-          const next = !autoRefresh;
-          setAutoRefresh(next);
-          showToast(next ? '🟢 Автообновление ленты включено' : '⚪ Автообновление ленты отключено');
-        }}
         isOnline={isOnline}
       />
 

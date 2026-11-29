@@ -9,7 +9,7 @@ import { AddNewsModal } from './components/AddNewsModal';
 import { CountriesRegistryModal } from './components/CountriesRegistryModal';
 import { ExportImportModal } from './components/ExportImportModal';
 import { RPWorldSidebar } from './components/RPWorldSidebar';
-import { Search, Filter, Sparkles, AlertCircle, X, Newspaper, Shield, FileText, CheckCircle2, Bell, Clock, TrendingUp } from 'lucide-react';
+import { Search, Filter, Sparkles, AlertCircle, X, Newspaper, Shield, FileText, CheckCircle2, Bell, Clock, TrendingUp, PlusCircle, Globe2, Download } from 'lucide-react';
 import {
   subscribeToNews,
   subscribeToCountries,
@@ -403,17 +403,7 @@ export default function App() {
       )}
 
       {/* Header */}
-      <Header
-        onOpenAddModal={() => {
-          setEditingArticle(null);
-          setIsAddModalOpen(true);
-        }}
-        onOpenCountriesModal={() => setIsCountriesModalOpen(true)}
-        onOpenExportModal={() => setIsExportModalOpen(true)}
-        totalNewsCount={news.length}
-        crisisCount={crisisCount}
-        isOnline={isOnline}
-      />
+      <Header />
 
       {/* Breaking News Ticker */}
       <TickerBar
@@ -435,6 +425,11 @@ export default function App() {
             <div><strong>{breakingCount.toString().padStart(2, '0')}</strong><span>СРОЧНО</span></div>
           </div>
         </section>
+        <div className="editor-tools" aria-label="Инструменты редакции">
+          <button type="button" className="editor-tool-primary" onClick={() => { setEditingArticle(null); setIsAddModalOpen(true); }}><PlusCircle aria-hidden="true" /> Опубликовать материал</button>
+          <button type="button" className="editor-tool" onClick={() => setIsCountriesModalOpen(true)}><Globe2 aria-hidden="true" /> Государства <span>{crisisCount}</span></button>
+          <button type="button" className="editor-tool" onClick={() => setIsExportModalOpen(true)}><Download aria-hidden="true" /> Импорт и экспорт</button>
+        </div>
         <div className="newspaper-grid">
           <nav className="desk-nav" aria-label="Фильтр новостной ленты">
             <div className="desk-nav-heading">РАЗДЕЛЫ</div>

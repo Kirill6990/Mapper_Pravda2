@@ -381,6 +381,8 @@ export default function App() {
   // Split into pinned / lead and regular, sorted newest first
   const pinnedNews = sortArticles(filteredNews.filter((n) => n.isPinned));
   const regularNews = sortArticles(filteredNews.filter((n) => !n.isPinned));
+  const breakingCount = news.filter((item) => item.urgency === 'BREAKING').length;
+  const categories = ['Все события', 'Политика и Власть', 'Опросы и Протесты', 'Администрация', 'Война и Правила', 'Территории и Дипломатия', 'Срочно'];
 
   return (
     <div className="newspaper-app min-h-screen flex flex-col font-sans selection:bg-red-700 selection:text-white">
@@ -421,19 +423,31 @@ export default function App() {
       />
 
       <main className="newspaper-main mx-auto w-full flex-1">
-        <div className="edition-intro">
+        <section className="edition-intro" aria-label="Сводка выпуска">
           <div className="edition-copy">
-            <div className="edition-kicker"><span /> НОВОСТИ МИРА «НОВЫЙ МАППЕР ВОРЛД»</div>
-            <h2>Хроника мира.<br /><em>История создаётся сейчас.</em></h2>
-            <p>Политика, судьбы государств и решения, которые меняют ход событий.</p>
+            <div className="edition-kicker"><span /> WORLD DESK <span className="edition-kicker-date">{new Intl.DateTimeFormat('ru-RU', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date())}</span></div>
+            <h2>Мир меняется.<br /><em>Мы следим за каждым событием.</em></h2>
+            <p>Оперативная хроника государств, дипломатии и решений в РП-мире.</p>
           </div>
-          <div className="edition-index" aria-label="Сводка выпуска">
-            <div><strong>{news.length.toString().padStart(2, '0')}</strong><span>публикаций<br />в архиве</span></div>
-            <div><strong>{crisisCount.toString().padStart(2, '0')}</strong><span>событий<br />в фокусе</span></div>
-            <div className="edition-date"><span>ТЕКУЩИЙ ВЫПУСК</span><strong>{new Intl.DateTimeFormat('ru-RU', { day: '2-digit', month: 'long' }).format(new Date())}</strong></div>
+          <div className="edition-index">
+            <div><strong>{news.length.toString().padStart(2, '0')}</strong><span>В АРХИВЕ</span></div>
+            <div><strong>{crisisCount.toString().padStart(2, '0')}</strong><span>В ФОКУСЕ</span></div>
+            <div><strong>{breakingCount.toString().padStart(2, '0')}</strong><span>СРОЧНО</span></div>
           </div>
-        </div>
+        </section>
         <div className="newspaper-grid">
+          <nav className="desk-nav" aria-label="Фильтр новостной ленты">
+            <div className="desk-nav-heading">РАЗДЕЛЫ</div>
+            {categories.map((category, index) => {
+              const active = (category === 'Все события' && !selectedCategory) || selectedCategory === category;
+              const value = category === 'Все события' ? '' : category;
+              const count = value ? news.filter((item) => item.category === value).length : news.length;
+              return <button key={category} type="button" className={active ? 'desk-nav-link active' : 'desk-nav-link'} onClick={() => setSelectedCategory(value)}><span className="desk-nav-index">{String(index + 1).padStart(2, '0')}</span><span>{category}</span><span className="desk-nav-count">{count}</span></button>;
+            })}
+            <div className="desk-nav-divider" />
+            <button type="button" className={selectedCountry ? 'desk-country active' : 'desk-country'} onClick={() => setSelectedCountry('')}><Shield />{selectedCountry ? `Сбросить: ${selectedCountry}` : `Все государства · ${countries.length}`}</button>
+            <div className="desk-nav-note"><span className="live-dot" /> РЕДАКЦИЯ В ЭФИРЕ<br /><small>{isOnline ? 'Данные обновляются' : 'Работаем в локальном режиме'}</small></div>
+          </nav>
           <div className="newspaper-feed">
             <div className="newspaper-controls">
               <div className="relative w-full sm:w-80">

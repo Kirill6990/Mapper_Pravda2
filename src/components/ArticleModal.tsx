@@ -587,7 +587,7 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({
           </div>
 
           {/* Disclaimer Banner */}
-          <div className="p-4 rounded-2xl bg-amber-950/20 border border-amber-900/30 flex items-start gap-3 text-xs text-amber-300/90 mt-8">
+          <div className="article-disclaimer p-4 rounded-2xl bg-amber-950/20 border border-amber-900/30 flex items-start gap-3 text-xs text-amber-300/90 mt-8">
             <AlertOctagon className="w-5 h-5 shrink-0 text-amber-400 mt-0.5" />
             <div>
               <p className="font-semibold text-amber-200">Мапперская Правда — Хроника РП</p>

@@ -80,7 +80,7 @@ export const NewsCard: React.FC<NewsCardProps> = ({
                   onToggleUrgency?.(article.id, 'REGULAR');
                 }}
                 title="Нажмите, чтобы снять статус «Молния»"
-                className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-red-600 hover:bg-red-700 text-white tracking-wider uppercase transition-colors cursor-pointer group/urg"
+                className="news-breaking-badge inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-red-600 hover:bg-red-700 text-white tracking-wider uppercase transition-colors cursor-pointer group/urg"
               >
                 <Flame className="w-3 h-3 fill-current" />
                 Молния

@@ -414,11 +414,6 @@ export default function App() {
 
       <main className="newspaper-main mx-auto w-full flex-1">
         <section className="edition-intro" aria-label="Сводка выпуска">
-          <div className="edition-copy">
-            <div className="edition-kicker"><span /> WORLD DESK <span className="edition-kicker-date">{new Intl.DateTimeFormat('ru-RU', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date())}</span></div>
-            <h2>Мир меняется.<br /><em>Мы следим за каждым событием.</em></h2>
-            <p>Оперативная хроника государств, дипломатии и решений в РП-мире.</p>
-          </div>
           <div className="edition-index">
             <div><strong>{news.length.toString().padStart(2, '0')}</strong><span>В АРХИВЕ</span></div>
             <div><strong>{crisisCount.toString().padStart(2, '0')}</strong><span>В ФОКУСЕ</span></div>

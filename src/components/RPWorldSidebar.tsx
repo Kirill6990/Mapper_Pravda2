@@ -34,7 +34,7 @@ export const RPWorldSidebar: React.FC<RPWorldSidebarProps> = ({
   ];
 
   return (
-    <aside className="space-y-6">
+    <aside className="world-sidebar">
       {/* Telegram RP Project Identity Card */}
       <div className="p-5 rounded-3xl bg-gradient-to-br from-[#182232] to-[#121822] border border-sky-900/40 shadow-xl relative overflow-hidden">
         <div className="absolute -right-6 -bottom-6 w-28 h-28 bg-sky-500/10 rounded-full blur-xl pointer-events-none"></div>

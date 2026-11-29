@@ -23,38 +23,40 @@ export const Header: React.FC<HeaderProps> = ({
   }).format(new Date());
 
   return (
-    <header className="masthead sticky top-0 z-30">
+    <header id="top" className="masthead">
       <div className="masthead-meta">
         <div className="masthead-inner">
           <div className="meta-left">
-            <span className="live-indicator"><span className="live-dot" /> Редакция • прямой эфир</span>
+            <span className="live-indicator"><span className="live-dot" /> Независимая газета</span>
             <span className="meta-divider">/</span>
             <span className="capitalize">{currentDate}</span>
           </div>
           <div className="meta-right">
             <span>{totalNewsCount} публикаций</span>
             <span className="meta-divider">/</span>
-            <span>{crisisCount} кризисных событий</span>
+            <span>{crisisCount} событий в фокусе</span>
             <span className="meta-divider">/</span>
-            <span className="sync-status"><CheckCircle2 /> {isOnline ? 'Синхронизация активна' : 'Локальный режим'}</span>
+            <span className="sync-status"><CheckCircle2 /> {isOnline ? 'Эфир активен' : 'Локальный режим'}</span>
           </div>
         </div>
       </div>
       <div className="masthead-body">
         <div className="masthead-inner masthead-main">
-          <div className="brand-block">
-            <div className="brand-rule"><span>НЕЗАВИСИМАЯ ГАЗЕТА</span><span>МИР РП • ЕЖЕДНЕВНО</span></div>
+          <a className="brand-block" href="#top" aria-label="Мапперская Правда — на главную">
             <div className="brand-title-row">
-              <Newspaper className="brand-icon" aria-hidden="true" />
-              <h1>Мапперская Правда</h1>
+              <span className="brand-mark"><Newspaper aria-hidden="true" /></span>
+              <div>
+                <span className="brand-overline">ХРОНИКА МИРА • ВЫПУСК ЕЖЕДНЕВНО</span>
+                <h1>Мапперская Правда</h1>
+              </div>
             </div>
-            <p>Хроника событий и решений мира «Новый маппер ворлд»</p>
-          </div>
-          <div className="masthead-actions">
-            <button id="add-news-btn" className="action-primary" onClick={onOpenAddModal}><PlusCircle /> <span>Опубликовать</span></button>
-            <button id="countries-registry-btn" className="action-secondary" onClick={onOpenCountriesModal}><Globe2 /> <span>Страны</span></button>
-            <button id="backup-btn" className="action-icon" onClick={onOpenExportModal} title="Экспорт / импорт"><Download /></button>
-          </div>
+            <p>История создаётся сейчас — мы фиксируем каждый поворот.</p>
+          </a>
+          <nav className="masthead-actions" aria-label="Действия редакции">
+            <button id="add-news-btn" className="action-primary" onClick={onOpenAddModal}><PlusCircle /> <span>Новая публикация</span></button>
+            <button id="countries-registry-btn" className="action-secondary" onClick={onOpenCountriesModal}><Globe2 /> <span>Государства</span></button>
+            <button id="backup-btn" className="action-icon" onClick={onOpenExportModal} title="Импорт и экспорт данных" aria-label="Импорт и экспорт данных"><Download /></button>
+          </nav>
         </div>
       </div>
       <div className="masthead-bottomline" />

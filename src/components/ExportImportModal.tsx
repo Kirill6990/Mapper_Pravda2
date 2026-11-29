@@ -92,13 +92,13 @@ export const ExportImportModal: React.FC<ExportImportModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div className="newspaper-modal-overlay fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
       <div 
-        className="bg-[#131720] border border-slate-700/80 rounded-3xl w-full max-w-3xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150"
+        className="newspaper-modal-panel bg-[#131720] border border-slate-700/80 rounded-3xl w-full max-w-3xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="px-6 py-4 border-b border-slate-800 bg-[#0e121a] flex items-center justify-between sticky top-0 z-10">
+        <div className="newspaper-modal-header px-6 py-4 border-b flex items-center justify-between sticky top-0 z-10">
           <div className="flex items-center gap-3">
             <div className="p-2 rounded-xl bg-slate-800 text-sky-400">
               <FileJson className="w-5 h-5" />
@@ -122,7 +122,7 @@ export const ExportImportModal: React.FC<ExportImportModalProps> = ({
         </div>
 
         {/* Content */}
-        <div className="p-6 overflow-y-auto space-y-6">
+        <div className="newspaper-modal-body p-6 overflow-y-auto space-y-6">
           {/* Export section */}
           <div className="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-3">
             <h3 className="font-bold text-sm text-white flex items-center gap-2">

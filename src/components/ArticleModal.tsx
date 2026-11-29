@@ -110,13 +110,13 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div className="newspaper-modal-overlay fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
       <div 
-        className="bg-[#131720] border border-slate-700/80 rounded-3xl w-full max-w-3xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150"
+        className="newspaper-modal-panel bg-[#131720] border border-slate-700/80 rounded-3xl w-full max-w-3xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header Bar */}
-        <div className="px-6 py-4 border-b border-slate-800 bg-[#0e121a] flex items-center justify-between sticky top-0 z-10">
+        <div className="newspaper-modal-header px-6 py-4 border-b flex items-center justify-between sticky top-0 z-10">
           <div className="flex items-center gap-2">
             <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-950/80 text-red-400 border border-red-800/40">
               {article.category}
@@ -183,7 +183,7 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({
         </div>
 
         {/* Article Scrollable Content */}
-        <div className="p-6 sm:p-8 overflow-y-auto space-y-6">
+        <div className="newspaper-modal-body p-6 sm:p-8 overflow-y-auto space-y-6">
           {/* Main Title */}
           <div>
             <h1 className="text-2xl sm:text-3xl md:text-4xl font-serif font-bold text-white leading-tight">

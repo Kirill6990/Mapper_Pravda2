@@ -383,10 +383,10 @@ export default function App() {
   const regularNews = sortArticles(filteredNews.filter((n) => !n.isPinned));
 
   return (
-    <div className="min-h-screen bg-[#0d1017] text-[#e2e8f0] flex flex-col font-sans selection:bg-red-700 selection:text-white">
+    <div className="newspaper-app min-h-screen flex flex-col font-sans selection:bg-red-700 selection:text-white">
       {/* Floating Toast Notification */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 max-w-md p-3.5 rounded-2xl bg-[#141924] border border-slate-700 shadow-2xl shadow-black/80 flex items-center gap-3 text-xs text-white animate-in slide-in-from-bottom-4 fade-in duration-200">
+        <div className="newspaper-toast fixed bottom-6 right-6 z-50 max-w-md p-3.5 rounded-2xl flex items-center gap-3 text-xs animate-in slide-in-from-bottom-4 fade-in duration-200">
           <span className="p-1 rounded-lg bg-red-950/80 text-red-400 border border-red-800/40">
             <Bell className="w-4 h-4" />
           </span>
@@ -420,13 +420,22 @@ export default function App() {
         onRemoveBreaking={(id) => handleToggleUrgency(id, 'REGULAR')}
       />
 
-      {/* Main Container */}
-      <main className="max-w-7xl mx-auto w-full px-4 py-8 flex-1">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          {/* Main Editorial Feed (8 cols on large screens) */}
-          <div className="lg:col-span-8 space-y-6">
-            {/* Search & Active Filters Bar */}
-            <div className="p-4 rounded-2xl bg-[#141822] border border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-md">
+      <main className="newspaper-main mx-auto w-full flex-1">
+        <div className="edition-intro">
+          <div className="edition-copy">
+            <div className="edition-kicker"><span /> НОВОСТИ МИРА «НОВЫЙ МАППЕР ВОРЛД»</div>
+            <h2>Хроника мира.<br /><em>История создаётся сейчас.</em></h2>
+            <p>Политика, судьбы государств и решения, которые меняют ход событий.</p>
+          </div>
+          <div className="edition-index" aria-label="Сводка выпуска">
+            <div><strong>{news.length.toString().padStart(2, '0')}</strong><span>публикаций<br />в архиве</span></div>
+            <div><strong>{crisisCount.toString().padStart(2, '0')}</strong><span>событий<br />в фокусе</span></div>
+            <div className="edition-date"><span>ТЕКУЩИЙ ВЫПУСК</span><strong>{new Intl.DateTimeFormat('ru-RU', { day: '2-digit', month: 'long' }).format(new Date())}</strong></div>
+          </div>
+        </div>
+        <div className="newspaper-grid">
+          <div className="newspaper-feed">
+            <div className="newspaper-controls">
               <div className="relative w-full sm:w-80">
                 <Search className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
@@ -513,14 +522,14 @@ export default function App() {
                 {/* Section: Top / Pinned News (e.g. Dictator Poll & Dev Ban) */}
                 {pinnedNews.length > 0 && (
                   <div className="space-y-4">
-                    <div className="flex items-center gap-2 border-b border-red-900/40 pb-2">
-                      <span className="w-2.5 h-2.5 rounded-full bg-red-600 animate-pulse"></span>
+                    <div className="section-heading section-heading-breaking">
+                      <span className="section-heading-mark" />
                       <h2 className="text-xs font-bold uppercase tracking-widest text-red-400">
                         Главная полоса • Экстренные события
                       </h2>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div className="lead-grid">
                       {pinnedNews.map((article) => (
                         <NewsCard
                           key={article.id}
@@ -540,8 +549,8 @@ export default function App() {
                 {/* Section: Other RP News Feed */}
                 {regularNews.length > 0 && (
                   <div className="space-y-4 pt-2">
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-2">
-                      <div className="flex items-center gap-2 flex-wrap">
+                    <div className="section-heading section-heading-archive">
+                      <div className="section-title-group">
                         <h2 className="text-xs font-bold uppercase tracking-widest text-slate-400">
                           {selectedCategory === 'Территории и Дипломатия'
                             ? 'Дипломатические сводки и соглашения'
@@ -558,7 +567,7 @@ export default function App() {
                         </span>
 
                         {/* Sort Controls */}
-                        <div className="flex items-center bg-[#131722] rounded-xl border border-slate-800 p-0.5 text-xs">
+                        <div className="sort-control">
                           <button
                             type="button"
                             onClick={() => setSortOrder('newest')}
@@ -589,7 +598,7 @@ export default function App() {
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div className="news-grid">
                       {regularNews.map((article) => (
                         <NewsCard
                           key={article.id}
@@ -610,7 +619,7 @@ export default function App() {
           </div>
 
           {/* Right Sidebar Column (4 cols on large screens) */}
-          <div className="lg:col-span-4">
+          <div className="newspaper-rail">
             <RPWorldSidebar
               countries={countries}
               articles={news}
@@ -629,7 +638,7 @@ export default function App() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-slate-800/80 bg-[#090c12] py-8 text-xs text-slate-500 mt-auto">
+      <footer className="newspaper-footer mt-auto">
         <div className="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2.5">
             <div className="p-1.5 rounded-lg bg-red-950 text-red-400 border border-red-900/50">

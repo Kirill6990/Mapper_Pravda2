@@ -19,7 +19,7 @@ export const TickerBar: React.FC<TickerBarProps> = ({
   if (breakingArticles.length === 0) return null;
 
   return (
-    <div className="bg-red-950/50 border-y border-red-900/60 py-2 px-4 overflow-hidden">
+    <div className="breaking-ticker overflow-hidden">
       <div className="max-w-7xl mx-auto flex items-center gap-3">
         <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-red-600 text-white font-bold text-xs uppercase tracking-wider shrink-0 shadow-sm animate-pulse">
           <Flame className="w-3.5 h-3.5" />

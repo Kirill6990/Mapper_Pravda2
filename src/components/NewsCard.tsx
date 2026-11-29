@@ -39,7 +39,7 @@ export const NewsCard: React.FC<NewsCardProps> = ({
 
   return (
     <article
-      className={`group relative rounded-2xl border transition-all duration-200 flex flex-col justify-between overflow-hidden bg-[#161b24] hover:bg-[#1a212c] ${
+      className={`news-card group relative rounded-2xl border transition-all duration-200 flex flex-col justify-between overflow-hidden bg-[#161b24] hover:bg-[#1a212c] ${
         featured
           ? 'border-red-600/40 shadow-xl shadow-red-950/20 md:col-span-2'
           : 'border-slate-800/80 hover:border-slate-700'
